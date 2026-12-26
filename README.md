@@ -11,7 +11,7 @@
 
 ## 未來如何新增新遊戲
 1. 將新遊戲上傳到同一個 GitHub 帳號（`yehyeh-ai`）並開啟 GitHub Pages（網址會是 `https://yehyeh-ai.github.io/<新遊戲repo>/`）。
-2. 打開 `好時光遊戲盒/games.js`，在 `GOOD_TIME_GAMES` 陣列裡新增一筆遊戲資料並 `git push`，首頁會自動產生卡片與分類。
+2. 打開 `首頁-好時光遊戲盒/games.js`，在 `GOOD_TIME_GAMES` 陣列裡新增一筆遊戲資料並 `git push`，首頁會自動產生卡片與分類。
 3. 在新遊戲首頁頂部加上返回大廳按鈕：
    ```html
    <a href="../">🏠 好時光遊戲盒</a>

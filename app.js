@@ -290,7 +290,8 @@
   function isLocalFolderContext() {
     if (window.location.protocol === 'file:') return true;
     try {
-      return decodeURIComponent(window.location.pathname).indexOf('/好時光遊戲盒/') !== -1;
+      const p = decodeURIComponent(window.location.pathname);
+      return p.indexOf('/首頁-好時光遊戲盒/') !== -1 || p.indexOf('/好時光遊戲盒/') !== -1;
     } catch (err) {
       return false;
     }
