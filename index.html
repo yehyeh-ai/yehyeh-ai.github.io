@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="好時光遊戲盒" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#14533F" />
+  <meta name="description" content="好時光遊戲盒｜專為平板與手機打造的溫馨大字遊戲大廳，收錄天九牌、麻將配對、輕鬆算數等精選遊戲，支援加入主畫面一按全螢幕開啟。" />
+  <title>好時光遊戲盒｜平板全螢幕遊戲大廳</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-text-size="normal">
+  <div class="app-shell">
+    <!-- 頂部導覽工具列 -->
+    <header class="top-bar" role="banner">
+      <div class="brand-area">
+        <div class="brand-logo" aria-hidden="true">
+          <img src="./icons/icon.svg" alt="" width="44" height="44" />
+        </div>
+        <div class="brand-copy">
+          <h1 class="brand-title">好時光遊戲盒</h1>
+          <p class="brand-sub">大字清晰・點開即玩的隨身遊戲廳</p>
+        </div>
+      </div>
+
+      <div class="top-actions" role="toolbar" aria-label="畫面與安裝設定">
+        <button id="btn-text-size" class="tool-btn" type="button" aria-pressed="false">
+          <span class="tool-btn__icon" aria-hidden="true">字</span>
+          <span id="label-text-size" class="tool-btn__label">特大字</span>
+        </button>
+
+        <button id="btn-install" class="tool-btn tool-btn--install" type="button">
+          <span class="tool-btn__icon" aria-hidden="true">📲</span>
+          <span id="label-install" class="tool-btn__label">加到主畫面</span>
+        </button>
+
+        <button id="btn-fullscreen" class="tool-btn tool-btn--accent" type="button" aria-pressed="false">
+          <span id="icon-fullscreen" class="tool-btn__icon" aria-hidden="true">⛶</span>
+          <span id="label-fullscreen" class="tool-btn__label">全螢幕</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="hub-main" role="main">
+      <!-- 歡迎與分類列 -->
+      <section class="intro-strip" aria-label="遊戲總覽與分類">
+        <div class="intro-copy">
+          <p id="greeting-text" class="intro-greeting">今天想玩哪一款遊戲呢？</p>
+          <p class="intro-hint">點選下方任一張遊戲卡片即可開始，遊玩結束也能隨時回到這裡換一款玩。</p>
+        </div>
+        <div id="category-bar" class="category-bar" role="tablist" aria-label="遊戲分類篩選"></div>
+      </section>
+
+      <!-- 遊戲卡片格線（由 games.js 動態產生） -->
+      <section id="games-grid" class="games-grid" aria-label="精選遊戲列表"></section>
+
+      <!-- 底部說明與主畫面提示 -->
+      <footer class="hub-footer">
+        <div class="footer-tip" id="footer-pwa-tip">
+          <span class="footer-tip__icon" aria-hidden="true">✨</span>
+          <span>把「好時光遊戲盒」加入平板或手機主畫面，以後點一下圖示就能直接全螢幕開玩。</span>
+          <button id="btn-open-guide-inline" class="inline-link-btn" type="button">查看步驟</button>
+        </div>
+        <p class="footer-count" id="footer-count"></p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 加入主畫面（一按全螢幕開啟）教學彈窗 -->
+  <div id="install-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">平板・手機一鍵全螢幕</p>
+          <h2 id="install-modal-title" class="modal-title">把「好時光遊戲盒」加到主畫面</h2>
+        </div>
+        <button id="btn-close-modal" class="modal-close" type="button" aria-label="關閉視窗">✕</button>
+      </div>
+
+      <p class="modal-lead">
+        加到主畫面後，桌面上會出現專屬的「好時光」圖示，<strong>按一下就會直接全螢幕開啟</strong>，不會顯示瀏覽器網址列，玩所有遊戲都更寬敞好按。
+      </p>
+
+      <!-- 若支援 Android 原生一鍵安裝，顯示快捷按鈕 -->
+      <div id="native-install-box" class="native-install-box hidden">
+        <p class="native-install-box__text">您的裝置支援一鍵安裝，點下方按鈕就能直接放到主畫面！</p>
+        <button id="btn-trigger-install" class="primary-btn" type="button">
+          <span>立即安裝到主畫面</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <div class="guide-tabs" role="tablist" aria-label="選擇裝置類型">
+        <button id="tab-ios" class="guide-tab is-active" type="button" role="tab" aria-selected="true" data-platform="ios">
+          iPad / iPhone（Safari）
+        </button>
+        <button id="tab-android" class="guide-tab" type="button" role="tab" aria-selected="false" data-platform="android">
+          Android 平板 / 手機（Chrome）
+        </button>
+      </div>
+
+      <ol id="guide-ios" class="guide-steps">
+        <li>
+          <span class="step-num">1</span>
+          <div>
+            <strong>請用 Safari 瀏覽器開啟本頁</strong>
+            <p>確認目前是在「好時光遊戲盒」首頁畫面。</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div>
+            <strong>點選「分享」按鈕（方框加向上箭頭 ⬆︎）</strong>
+            <p>iPad 通常在右上角網址列旁，iPhone 通常在畫面正下方。</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div>
+            <strong>往下滑找到並點選「加入主畫面」</strong>
+            <p>確認名稱為「好時光」或「好時光遊戲盒」，點右上角「新增」即完成！</p>
+          </div>
+        </li>
+      </ol>
+
+      <ol id="guide-android" class="guide-steps hidden">
+        <li>
+          <span class="step-num">1</span>
+          <div>
+            <strong>請用 Chrome 或 Edge 瀏覽器開啟本頁</strong>
+            <p>確認目前是在「好時光遊戲盒」首頁畫面。</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div>
+            <strong>點選右上角「⋮」選單按鈕</strong>
+            <p>在選單中尋找「安裝應用程式」或「加到主畫面」。</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div>
+            <strong>點選「安裝」並確認</strong>
+            <p>完成後桌面會出現「好時光」圖示，點一下即可全螢幕開啟！</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="modal-footer">
+        <button id="btn-modal-ok" class="primary-btn primary-btn--soft" type="button">我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./games.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

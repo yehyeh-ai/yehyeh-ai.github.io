@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E6F54"/>
+      <stop offset="55%" stop-color="#14533F"/>
+      <stop offset="100%" stop-color="#0B3326"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7DC94"/>
+      <stop offset="100%" stop-color="#D19A3E"/>
+    </linearGradient>
+    <linearGradient id="ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#ECE0C7"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D99B4E"/>
+      <stop offset="100%" stop-color="#A86824"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 全幅翡翠背景（支援 Android/iOS 主畫面圓角裁切） -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+
+  <!-- 細緻金邊框（位於安全區內） -->
+  <rect x="44" y="44" width="424" height="424" rx="72" fill="none" stroke="url(#gold)" stroke-width="10" opacity="0.72"/>
+
+  <!-- 左側微傾骨牌 -->
+  <g transform="translate(154 128) rotate(-11)">
+    <rect x="0" y="0" width="96" height="170" rx="18" fill="url(#ivory)" stroke="#C6B187" stroke-width="6"/>
+    <circle cx="32" cy="40" r="11" fill="#C92626"/>
+    <circle cx="64" cy="40" r="11" fill="#C92626"/>
+    <circle cx="32" cy="68" r="11" fill="#1C2938"/>
+    <circle cx="64" cy="68" r="11" fill="#1C2938"/>
+    <line x1="16" y1="90" x2="80" y2="90" stroke="#BFA97E" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="48" cy="128" r="14" fill="#C92626"/>
+  </g>
+
+  <!-- 右側微傾象牙遊戲牌 -->
+  <g transform="translate(262 118) rotate(10)">
+    <rect x="0" y="0" width="108" height="164" rx="18" fill="url(#ivory)" stroke="#C6B187" stroke-width="6"/>
+    <path d="M54 34 L63 64 L93 73 L63 82 L54 112 L45 82 L15 73 L45 64 Z" fill="url(#gold)"/>
+    <circle cx="54" cy="134" r="9" fill="#177858"/>
+    <circle cx="28" cy="134" r="7" fill="#C92626"/>
+    <circle cx="80" cy="134" r="7" fill="#C92626"/>
+  </g>
+
+  <!-- 底部溫潤木質遊戲盒身 -->
+  <path d="M96 276 Q96 258 114 258 L398 258 Q416 258 416 276 L402 384 Q400 404 380 404 L132 404 Q112 404 110 384 Z" fill="url(#wood)" stroke="#F3D68D" stroke-width="7"/>
+  <!-- 盒身金扣 -->
+  <rect x="218" y="294" width="76" height="32" rx="16" fill="url(#gold)" stroke="#864F14" stroke-width="4"/>
+  <circle cx="256" cy="310" r="7" fill="#7B4610"/>
+</svg>
