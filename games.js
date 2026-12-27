@@ -62,6 +62,19 @@ window.GOOD_TIME_GAMES = [
     coverType: 'image',
     coverImage: './assets/easy-math-cover.jpg',
     coverAlt: '輕鬆算數溫馨水彩蔬果竹籃插畫'
+  },
+  {
+    id: 'easy-sudoku',
+    title: '輕鬆數獨',
+    subtitle: '大字護眼・從 4×4 到 9×9',
+    description: '溫潤書齋紙張風數獨，從四宮格入門一路玩到經典九宮格，支援白話推理提示、候選筆記與自動存檔續玩。',
+    category: '腦力益智',
+    badge: '邏輯舒壓',
+    tags: ['4×4 到 9×9', '白話推理提示', '無壓力不倒數'],
+    url: '/easy-sudoku/',
+    localUrl: '../輕鬆數獨/index.html',
+    theme: 'indigo',
+    coverType: 'sudoku'
   }
 
   /* ===== 未來新增遊戲範例（複製並取消註解即可使用）=====

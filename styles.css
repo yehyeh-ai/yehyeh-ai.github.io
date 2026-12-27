@@ -544,6 +544,43 @@ a:focus-visible {
   font-size: 1.85rem;
 }
 
+/* 輕鬆數獨九宮棋盤視覺 */
+.mini-sudoku {
+  width: 118px;
+  height: 118px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #FFFDF8 0%, #F2EBDC 100%);
+  border: 3px solid #D9C498;
+  box-shadow: 0 10px 20px rgba(10, 24, 40, 0.36), inset 0 1px 0 #FFFFFF;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  overflow: hidden;
+  transform: rotate(-3deg);
+}
+
+.mini-sudoku__cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 1.38rem;
+  font-weight: 900;
+  color: #1F2633;
+  border: 1px solid #C4D2E0;
+  line-height: 1;
+}
+
+.mini-sudoku__cell--user {
+  color: #2B5278;
+}
+
+.mini-sudoku__cell--gold {
+  background: #FCF0D1;
+  color: #B57616;
+  box-shadow: inset 0 0 0 2px #DDA742;
+}
+
 /* 通用 emoji 圖示封面（供未來新遊戲快速使用） */
 .cover-emoji-badge {
   width: 96px;
@@ -654,6 +691,10 @@ a:focus-visible {
 .play-btn--indigo {
   background: var(--indigo);
   box-shadow: 0 5px 14px rgba(47, 85, 119, 0.24);
+}
+
+.game-card:hover .play-btn--indigo {
+  background: #396791;
 }
 
 .play-btn--plum {

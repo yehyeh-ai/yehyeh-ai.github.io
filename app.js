@@ -280,6 +280,24 @@
       `;
     }
 
+    if (game.coverType === 'sudoku') {
+      return `
+        <div class="cover-art-stage" aria-hidden="true">
+          <div class="mini-sudoku">
+            <span class="mini-sudoku__cell">4</span>
+            <span class="mini-sudoku__cell mini-sudoku__cell--user">9</span>
+            <span class="mini-sudoku__cell">2</span>
+            <span class="mini-sudoku__cell mini-sudoku__cell--user">3</span>
+            <span class="mini-sudoku__cell mini-sudoku__cell--gold">5</span>
+            <span class="mini-sudoku__cell">7</span>
+            <span class="mini-sudoku__cell">8</span>
+            <span class="mini-sudoku__cell">1</span>
+            <span class="mini-sudoku__cell mini-sudoku__cell--user">6</span>
+          </div>
+        </div>
+      `;
+    }
+
     if (game.coverType === 'image' && game.coverImage) {
       return `
         <img class="game-card__cover-img" src="${game.coverImage}" alt="${game.coverAlt || game.title}" loading="lazy" />
