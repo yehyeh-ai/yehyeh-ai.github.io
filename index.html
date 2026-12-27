@@ -36,6 +36,11 @@
       </div>
 
       <div class="top-actions" role="toolbar" aria-label="畫面與安裝設定">
+        <button id="btn-refresh" class="tool-btn" type="button" aria-label="重新整理並取得最新內容">
+          <span id="icon-refresh" class="tool-btn__icon" aria-hidden="true">🔄</span>
+          <span id="label-refresh" class="tool-btn__label">重新整理</span>
+        </button>
+
         <button id="btn-text-size" class="tool-btn" type="button" aria-pressed="false">
           <span class="tool-btn__icon" aria-hidden="true">字</span>
           <span id="label-text-size" class="tool-btn__label">特大字</span>
@@ -165,6 +170,9 @@
       </div>
     </div>
   </div>
+
+  <!-- 底部狀態提示 -->
+  <div id="status-toast" class="status-toast hidden" role="status" aria-live="polite"></div>
 
   <script src="./games.js"></script>
   <script src="./app.js"></script>

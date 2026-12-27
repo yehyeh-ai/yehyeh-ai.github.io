@@ -16,13 +16,17 @@
     activeCategory: '全部',
     deferredInstallPrompt: null,
     textSize: 'normal',
-    lastPlayedId: ''
+    lastPlayedId: '',
+    toastTimerId: null
   };
 
   const el = {};
 
   function cacheElements() {
     el.body = document.body;
+    el.btnRefresh = document.getElementById('btn-refresh');
+    el.iconRefresh = document.getElementById('icon-refresh');
+    el.labelRefresh = document.getElementById('label-refresh');
     el.btnTextSize = document.getElementById('btn-text-size');
     el.labelTextSize = document.getElementById('label-text-size');
     el.btnInstall = document.getElementById('btn-install');
@@ -30,6 +34,7 @@
     el.btnFullscreen = document.getElementById('btn-fullscreen');
     el.iconFullscreen = document.getElementById('icon-fullscreen');
     el.labelFullscreen = document.getElementById('label-fullscreen');
+    el.statusToast = document.getElementById('status-toast');
 
     el.greetingText = document.getElementById('greeting-text');
     el.categoryBar = document.getElementById('category-bar');
@@ -372,6 +377,82 @@
     el.footerCount.textContent = `好時光遊戲盒・目前共收錄 ${state.games.length} 款精選遊戲，未來將陸續新增`;
   }
 
+  /* ==================== 提示訊息與強制重新整理 ==================== */
+  function showToast(message, durationMs) {
+    if (!el.statusToast) return;
+    if (state.toastTimerId) {
+      clearTimeout(state.toastTimerId);
+      state.toastTimerId = null;
+    }
+    el.statusToast.textContent = message;
+    el.statusToast.classList.remove('hidden');
+    state.toastTimerId = setTimeout(function () {
+      el.statusToast.classList.add('hidden');
+      state.toastTimerId = null;
+    }, durationMs || 2600);
+  }
+
+  function handlePostRefreshFeedback() {
+    if (window.location.protocol === 'file:') return;
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('_refresh')) {
+        url.searchParams.delete('_refresh');
+        const cleanUrl = url.pathname + (url.searchParams.toString() ? '?' + url.searchParams.toString() : '') + url.hash;
+        window.history.replaceState(null, '', cleanUrl);
+        showToast('已更新到最新版本 ✨', 2800);
+      }
+    } catch (err) {
+      // 忽略網址處理例外
+    }
+  }
+
+  async function forceRefreshPage() {
+    if (navigator.onLine === false) {
+      showToast('目前為離線狀態，請連線後再重新整理', 3000);
+      return;
+    }
+
+    if (el.btnRefresh) el.btnRefresh.disabled = true;
+    if (el.iconRefresh) el.iconRefresh.classList.add('is-spinning');
+    if (el.labelRefresh) el.labelRefresh.textContent = '更新中…';
+
+    try {
+      // 清除舊的 PWA 快取，確保讀取伺服器最新版本
+      if ('caches' in window && window.caches && typeof window.caches.keys === 'function') {
+        const keys = await window.caches.keys();
+        await Promise.all(keys.map(function (key) { return window.caches.delete(key); }));
+      }
+    } catch (err) {
+      // 忽略快取存取限制
+    }
+
+    try {
+      // 通知 Service Worker 檢查最新腳本
+      if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map(function (reg) {
+          return reg.update().catch(function () {});
+        }));
+      }
+    } catch (err) {
+      // 忽略 Service Worker 更新例外
+    }
+
+    if (window.location.protocol === 'file:') {
+      window.location.reload();
+      return;
+    }
+
+    try {
+      const freshUrl = new URL(window.location.href);
+      freshUrl.searchParams.set('_refresh', String(Date.now()));
+      window.location.replace(freshUrl.toString());
+    } catch (err) {
+      window.location.reload();
+    }
+  }
+
   /* ==================== PWA Service Worker 註冊 ==================== */
   function registerServiceWorker() {
     if (!('serviceWorker' in navigator)) return;
@@ -382,12 +463,16 @@
     if (!isSecure) return;
 
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+      navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).catch(function () {});
     });
   }
 
   /* ==================== 事件綁定 ==================== */
   function bindEvents() {
+    if (el.btnRefresh) {
+      el.btnRefresh.addEventListener('click', forceRefreshPage);
+    }
+
     el.btnTextSize.addEventListener('click', function () {
       applyTextSize(state.textSize === 'large' ? 'normal' : 'large');
     });
@@ -447,6 +532,7 @@
     renderGames();
     bindEvents();
     syncFullscreenUI();
+    handlePostRefreshFeedback();
     registerServiceWorker();
   }
 
