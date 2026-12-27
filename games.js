@@ -75,6 +75,21 @@ window.GOOD_TIME_GAMES = [
     localUrl: '../輕鬆數獨/index.html',
     theme: 'indigo',
     coverType: 'sudoku'
+  },
+  {
+    id: 'picture-pair-find',
+    title: '圖卡配對',
+    subtitle: '語音出題・20 張全明圖卡配對',
+    description: '收錄 10 大生活類別，每局 10 組 20 張圖卡全部打開、隨機分散，支援語音直接唸出名稱找配對，提供簡單（含中文字）與進階（純圖片）雙難度。',
+    category: '腦力益智',
+    badge: '語音配對',
+    tags: ['10大類別', '語音出題', '簡單/進階'],
+    url: '/picture-pair-find/',
+    localUrl: '../圖卡配對/index.html',
+    theme: 'plum',
+    coverType: 'image',
+    coverImage: './assets/picture-pair-find-cover.jpg',
+    coverAlt: '圖卡配對水彩插畫圖卡桌面封面'
   }
 
   /* ===== 未來新增遊戲範例（複製並取消註解即可使用）=====

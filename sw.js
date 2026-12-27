@@ -1,4 +1,4 @@
-const CACHE_NAME = 'good-time-game-box-v4';
+const CACHE_NAME = 'good-time-game-box-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const CORE_ASSETS = [
   './app.js',
   './manifest.json',
   './assets/easy-math-cover.jpg',
+  './assets/picture-pair-find-cover.jpg',
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
