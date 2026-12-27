@@ -300,7 +300,7 @@
 
     if (game.coverType === 'image' && game.coverImage) {
       return `
-        <img class="game-card__cover-img" src="${game.coverImage}" alt="${game.coverAlt || game.title}" loading="lazy" />
+        <img class="game-card__cover-img" src="${game.coverImage}" alt="${game.coverAlt || game.title}" loading="lazy" draggable="false" />
         <div class="game-card__cover-scrim" aria-hidden="true"></div>
       `;
     }
@@ -537,6 +537,15 @@
       el.btnInstall.classList.add('hidden');
       el.footerPwaTip.classList.add('hidden');
       closeInstallModal();
+    });
+
+    // 停用長按／右鍵選單與圖片拖曳，避免手機／平板誤觸下載或預覽選單
+    document.addEventListener('contextmenu', function (ev) {
+      ev.preventDefault();
+    });
+
+    document.addEventListener('dragstart', function (ev) {
+      ev.preventDefault();
     });
   }
 

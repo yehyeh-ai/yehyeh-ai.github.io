@@ -1,4 +1,4 @@
-const CACHE_NAME = 'good-time-game-box-v5';
+const CACHE_NAME = 'good-time-game-box-v6';
 const CORE_ASSETS = [
   './',
   './index.html',
